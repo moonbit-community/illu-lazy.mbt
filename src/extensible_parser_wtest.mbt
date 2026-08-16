@@ -60,7 +60,7 @@ priv struct MyString(String)
 
 ///|
 impl Show for MyString with output(self, logger) {
-  self.0.output(logger)
+  Show::output(self.0, logger)
 }
 
 ///|

@@ -68,7 +68,7 @@ impl Show for MemoTestX with output(self, logger) {
   builder.write_string(", target: ")
   builder.write_object(self.target)
   builder.write_char('}')
-  builder.output(logger)
+  Show::output(builder, logger)
 }
 
 ///|
