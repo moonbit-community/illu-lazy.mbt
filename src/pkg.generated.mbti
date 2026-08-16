@@ -13,6 +13,8 @@ pub fn[A] Lazy::force(Self[A]) -> A
 pub fn[A] Lazy::join(Self[Self[A]]) -> Self[A]
 pub fn[A, B] Lazy::map(Self[A], (A) -> B) -> Self[B]
 pub fn[A] Lazy::new(() -> A) -> Self[A]
+pub fn[A : Show] Lazy::output(Self[A], &Logger) -> Unit
+pub fn[A : Show] Lazy::to_string(Self[A]) -> String
 pub impl[A : Show] Show for Lazy[A]
 
 type LazyBuilder[A]
@@ -27,6 +29,8 @@ pub fn[A] LazyRec::force(Self[A]) -> A
 pub fn[A, B] LazyRec::get(Self[A], (A) -> B) -> B
 pub fn[A] LazyRec::modify(Self[A], (A) -> A) -> Unit
 pub fn[A] LazyRec::new((Lazy[A]) -> A) -> Self[A]
+pub fn[T : Show] LazyRec::output(Self[T], &Logger) -> Unit
+pub fn[T : Show] LazyRec::to_string(Self[T]) -> String
 pub impl[T : Show] Show for LazyRec[T]
 
 // Type aliases

@@ -38,3 +38,6 @@ pub fn[A] LazyRec::force(self : LazyRec[A]) -> A {
 pub impl[T : Show] Show for LazyRec[T] with output(self, logger) {
   self.force().output(logger)
 }
+
+///|
+pub extend LazyRec with Show::{to_string, output}

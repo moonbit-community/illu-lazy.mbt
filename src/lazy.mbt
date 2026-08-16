@@ -67,3 +67,6 @@ pub fn[A, B] Lazy::bind(self : Lazy[A], f : (A) -> Lazy[B]) -> Lazy[B] {
 pub impl[A : Show] Show for Lazy[A] with output(self, logger) {
   self.force().output(logger)
 }
+
+///|
+pub extend Lazy with Show::{to_string, output}
